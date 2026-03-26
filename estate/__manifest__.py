@@ -1,6 +1,6 @@
 {
- "name": "Estate", # The name that will appear in the App list
- "version": "1.0", # Version
+ "name": "Propietats immobiliàries", # The name that will appear in the App list
+ "version": "2.0", # Version
  "application": True, # This line says the module is an App, and not a module
  "depends": ["base"], # dependencies
  "data": [
