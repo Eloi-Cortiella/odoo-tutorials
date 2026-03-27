@@ -12,8 +12,8 @@
         <field name="model">estate.property</field>
         <field name="arch" type="xml">
             <list string="Propietat Immo">
-                <field name="name" />
-                <field name="type"/>
+                <field name="nom" />
+                <field name="type_id" />
                 <field name="postalcode" />
                 <field name="date_availability" />
                 <field name="selling_price" />
@@ -29,78 +29,50 @@
             <form string="Propietat Immobiliària">
                 <sheet>
                     <button string="Cancel·lar" name="cancellarPropietat" type="object"/>
+
                     <h1>
-                        <field name="name"/>
+                        <field name="nom"/>
                     </h1>
+                    <group>
+                        <field name="tag_ids" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True}"/>
+                    </group>
+
                     <group>
                         <group>
                             <field name="postalcode"/>
-                        </group>
-                        <group>
                             <field name="date_availability"/>
-                        </group>
-                        <group>
                             <field name="selling_price"/>
-                        </group>
-                        <group>
                             <field name="best_offer"/>
+                            <field name="state"/>
+                            <field name="type_id" options="{'no_create': True, 'no_open': True, 'no_create_edit': True}"/>
                         </group>
-                        <group>
-                         <field name="state"/>
-                        </group>
-                        <group>
-                            <field name="type"/>
-                        </group>
-                        
-                        <notebook>
-                            <page string="Description">
-                                <group>
-                                    <field name="tag_ids" widget='many2many_tags' />
-                                </group>
-                                <group>
-                                    <field name="description"/>
-                                </group>
-                                <group>
-                                    <field name="bedrooms"/>
-                                </group>
-                                <group>
-                                    <field name="ascensor"/>
-                                </group>
-                                <group>
-                                    <field name="parking"/>
-                                </group>
-                                <group>
-                                    <field name="renovated"/>
-                                </group>
-                                <group>
-                                    <field name="bathrooms"/>
-                                </group>
-                                <group>
-                                    <field name="anyConstruccio"/>
-                                </group>
-                                <group>
-                                    <field name="certificatEnergetic"/>
-                                </group>
-                                <group>
-                                    <field name="active"/>
-                                </group>
-                                <group>
-                                    <field name="area"/>
-                                </group>
-                                <group>
-                                    <field name="avgPrice"/>
-                                </group>
-
-                                
-                            </page>
-                            <page string="Altres informacions">
-                                <group>
-                                    <field name="salesperson_id"/>
-                                    <field name="offer_ids"/>
-                                </group>
-                            </page>
-                        </notebook>
                     </group>
+
+                    <notebook>
+                        <page string="Description">
+                            <group>
+                                <field name="description"/>
+                                <field name="bedrooms"/>
+                                <field name="ascensor"/>
+                                <field name="parking"/>
+                                <field name="renovated"/>
+                                <field name="bathrooms"/>
+                                <field name="anyConstruccio"/>
+                                <field name="certificatEnergetic"/>
+                                <field name="active"/>
+                                <field name="area"/>
+                                <field name="avgPrice"/>
+                            </group>
+                        </page>
+
+                        <page string="Altres informacions">
+                            <group>
+                                <field name="salesperson_id"/>
+                                <field name="offer_ids"/>
+                            </group>
+                        </page>
+                    </notebook>
+                    
                 </sheet>
             </form>
         </field>
@@ -110,18 +82,21 @@
         <field name="model">estate.property</field>
         <field name="arch" type="xml">
             <search string="Search Property">
-                <field name="name"/>
-                <field name="tag_ids"/>
+                <field name="nom"/>
+                <field name="type_id"/>
                 <field name="postalcode"/>
-                <field name="bedrooms"/>
                 <field name="selling_price"/>
+                <field name="state"/>
+                <field name="date_availability"/>
                 <!-- filtres -->
-                <!-- <filter string="Nom" name="Nom" context="{'group_by':'name'}"/>
-                <filter name="Tipus" string="Tipus" context="{'group_by': 'type'}" />
-                <filter string="Codi Postal" name="Codi Postal" context="{'group_by':'postalcode'}"/>
-                <filter name="Preu de Venda Esperat" string="Preu de Venda Esperat" context="{'group_by': 'selling_price'}" />
-                <filter string="Estat" name="Estat" context="{'group_by':'state'}"/>
-                <filter string="Data de Disponibilitat" name="Data de Disponibilitat" context="{'group_by':'availability_date'}"/> -->
+                <filter string="Disponibles" name="Disponibles" 
+                    domain="['|',('state', '=', 'New'),('state', '=', 'Offer Received')]" 
+                    help="Propietats noves o amb oferta rebuda"/>
+                <filter string="Baix Preu" name="baix_preu"
+                        domain="[('selling_price', '&lt;', 100000)]"
+                        help="Propietats amb preu de venda inferior a 100.000 €"/>
+                <filter string="Tipus" name="Tipus" 
+                    context="{'group_by':'type_id'}"/>
             </search>
         </field>
     </record>

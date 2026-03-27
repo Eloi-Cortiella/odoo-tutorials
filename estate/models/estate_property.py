@@ -5,7 +5,8 @@ from dateutil.relativedelta import relativedelta
 class EstateProperty(models.Model):
     _name = 'estate.property'
     _description = 'Model per estate_property'
-    name = fields.Char('Nom', required=True)
+    _rec_name = "nom"
+    nom = fields.Char('Nom', required=True)
     description = fields.Text('Descripció')
     postalcode = fields.Char('Codi postal', required=True)
     date_availability = fields.Date("Data de disponibilitat", default=fields.Date.today()+relativedelta(months=1), copy=False)
@@ -20,14 +21,12 @@ class EstateProperty(models.Model):
         ('cancel·lada', 'Cancel·lada')
     ],'Estat', required=True, copy=False, default='nova')
     bedrooms = fields.Integer("Nombre d'habitacions", required=True, readonly=False)
-    type = fields.Selection([
-        ('casa', 'Casa'),
-        ('pis', 'Pis'),
-        ('xalet', 'Xalet'),
-        ('masia', 'Masia'),
-        ('duplex', 'Dúplex'),
-    ],'Tipus', required=True, copy=False, default='casa')
-    tag_ids = fields.Many2many('estate.property.tag', string='Etiquetes')
+    type_id = fields.Many2one(
+        "estate.property.type",
+        string="Tipus",
+        required=True
+    )
+    tag_ids = fields.Many2many("estate.property.tag", string="Etiquetes")
     ascensor = fields.Boolean('Ascensor', default=False)
     parking = fields.Boolean('Parking', default=False)
     renovated = fields.Boolean('Renovat', default=False)
